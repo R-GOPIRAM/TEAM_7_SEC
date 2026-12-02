@@ -1,14 +1,813 @@
-:host { display: block; min-height: 100vh; background: #f8fafc; color: #0f172a; }
-main { max-width: 1280px; margin: auto; padding: 28px; font-family: Arial, sans-serif; }
-header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 24px 30px; border-radius: 12px; }
-h1 { margin: 0; }
-header p { margin-bottom: 0; opacity: .9; }
-.controls, .summary, .pagination { display: flex; gap: 12px; align-items: center; margin: 20px 0; }
-.controls input, .controls select, button { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; background: white; }
-.controls input { flex: 1; min-width: 220px; }
-button { cursor: pointer; background: #1e3a8a; color: white; }
-button:disabled { opacity: .5; cursor: not-allowed; }
-.summary { justify-content: space-between; }
-.pagination { justify-content: center; }
-.message, .error { padding: 16px; background: white; border-radius: 6px; }
-.error { color: #b91c1c; }
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: #f5f7fb;
+  color: #202b3c;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+
+/* =========================================
+   2. DASHBOARD LAYOUT
+========================================= */
+
+.dashboard-layout {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1700px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+
+/* =========================================
+   3. TOP HEADER
+========================================= */
+
+.topbar {
+  min-height: 105px;
+  padding: 20px 40px;
+  background: #ffffff;
+  border-bottom: 1px solid #e9edf4;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* BRAND */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 21px;
+  font-weight: 750;
+  color: #17243a;
+  white-space: nowrap;
+  letter-spacing: -0.5px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+
+  background: #4263eb;
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.brand-highlight {
+  color: #4263eb;
+}
+
+/* HEADER DIVIDER */
+
+.header-divider {
+  width: 1px;
+  height: 43px;
+  background: #e5eaf1;
+}
+
+/* HEADER TITLE */
+
+.header-title h1 {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: #202b3c;
+  letter-spacing: -0.6px;
+}
+
+.header-title p {
+  margin: 0;
+  font-size: 12px;
+  color: #8490a3;
+}
+
+/* HEADER RIGHT */
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.topbar-date {
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #8490a3;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.topbar-avatar {
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+
+  border-radius: 50%;
+  background: #526da9;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-info strong {
+  font-size: 12px;
+  color: #26354b;
+}
+
+.admin-info small {
+  font-size: 10px;
+  color: #8490a3;
+}
+
+
+/* =========================================
+   4. DASHBOARD CONTENT
+========================================= */
+
+.dashboard-content {
+  width: 100%;
+  max-width: 1600px;
+
+  padding: 32px 40px;
+  margin: 0 auto;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.welcome-section h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 7px;
+  color: #202b3c;
+}
+
+.welcome-section p {
+  font-size: 12px;
+  margin: 0;
+  color: #8490a3;
+}
+
+/* DASHBOARD STATUS */
+
+.dashboard-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 14px;
+  border-radius: 20px;
+
+  background: #eaf8f0;
+  color: #15965b;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #20a56b;
+}
+
+
+/* =========================================
+   5. STATISTICS CARDS
+========================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  min-width: 0;
+
+  background: #ffffff;
+  border: 1px solid #edf0f5;
+  border-radius: 13px;
+
+  padding: 25px;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  box-shadow: 0 3px 12px rgba(30, 50, 80, 0.035);
+
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(30, 50, 80, 0.08);
+}
+
+/* STAT ICON */
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+
+  border-radius: 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 23px;
+}
+
+.blue-icon {
+  background: #eaf0ff;
+  color: #4263eb;
+}
+
+.purple-icon {
+  background: #f1eaff;
+  color: #8755d9;
+}
+
+.green-icon {
+  background: #e6f8ef;
+  color: #20a56b;
+}
+
+/* STAT DETAILS */
+
+.stat-details {
+  min-width: 0;
+}
+
+.stat-details p {
+  color: #8490a3;
+  font-size: 12px;
+  margin: 0 0 7px;
+}
+
+.stat-details h2 {
+  color: #202b3c;
+  font-size: 27px;
+  margin: 0 0 6px;
+  font-weight: 750;
+}
+
+.stat-details small {
+  font-size: 10px;
+  color: #a0aabb;
+}
+
+
+/* =========================================
+   6. EMPLOYEE DIRECTORY
+========================================= */
+
+.employee-section {
+  width: 100%;
+
+  background: #ffffff;
+  border: 1px solid #edf0f5;
+  border-radius: 13px;
+
+  padding: 27px;
+
+  box-shadow: 0 3px 12px rgba(30, 50, 80, 0.035);
+}
+
+.section-heading {
+  margin-bottom: 24px;
+}
+
+.section-heading h2 {
+  margin: 0 0 7px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #202b3c;
+}
+
+.section-heading p {
+  margin: 0;
+  font-size: 12px;
+  color: #8490a3;
+}
+
+
+/* =========================================
+   7. FILTER PANEL
+========================================= */
+
+.filter-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+
+  padding: 17px;
+
+  background: #f8faff;
+  border: 1px solid #edf0f6;
+  border-radius: 10px;
+
+  margin-bottom: 27px;
+}
+
+/* SEARCH BOX */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: #ffffff;
+  border: 1px solid #e0e6ef;
+  border-radius: 7px;
+
+  padding: 0 12px;
+
+  flex: 1 1 200px;
+  min-width: 180px;
+
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-box span {
+  font-size: 20px;
+  color: #8a96a9;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  padding: 12px 0;
+
+  background: transparent;
+  font-size: 12px;
+  color: #455168;
+}
+
+.search-box input::placeholder {
+  color: #98a2b3;
+}
+
+/* SELECT AND NUMBER INPUTS */
+
+.filter-panel select,
+.filter-panel > input {
+  min-width: 105px;
+
+  padding: 11px 10px;
+
+  border: 1px solid #e0e6ef;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #455168;
+
+  font-size: 12px;
+  outline: none;
+
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-panel > input {
+  width: 125px;
+}
+
+/* INPUT FOCUS */
+
+.filter-panel input:focus,
+.filter-panel select:focus,
+.search-box:focus-within {
+  border-color: #4263eb;
+  box-shadow: 0 0 0 3px rgba(66, 99, 235, 0.09);
+}
+
+/* APPLY FILTER BUTTON */
+
+.apply-btn {
+  padding: 11px 17px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #4263eb;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: background 0.2s;
+}
+
+.apply-btn:hover {
+  background: #304fce;
+}
+
+/* RESET BUTTON */
+
+.reset-btn {
+  padding: 11px 17px;
+
+  border: 1px solid #e0e6ef;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #526079;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: background 0.2s;
+}
+
+.reset-btn:hover {
+  background: #f0f3f9;
+}
+
+
+/* =========================================
+   8. TABLE HEADING
+========================================= */
+
+.table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 17px;
+}
+
+.table-heading h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #28354a;
+}
+
+.table-heading span {
+  color: #98a2b3;
+  font-size: 11px;
+}
+
+.selection-count {
+  background: #eef2ff;
+  color: #4263eb;
+
+  padding: 8px 14px;
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   9. TABLE CONTAINER
+========================================= */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+
+  border: 1px solid #edf0f5;
+  border-radius: 9px;
+}
+
+/* =========================================
+   10. PAGINATION
+========================================= */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding-top: 22px;
+  margin-top: 10px;
+
+  color: #8490a3;
+  font-size: 12px;
+}
+
+.pagination-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pagination button {
+  padding: 9px 15px;
+
+  border: 1px solid #e0e6ef;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #526079;
+
+  font-size: 12px;
+
+  transition: all 0.2s;
+}
+
+.pagination button:not(:disabled):hover {
+  background: #4263eb;
+  color: #ffffff;
+  border-color: #4263eb;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   11. STATUS MESSAGES
+========================================= */
+
+.message,
+.error {
+  padding: 15px;
+  border-radius: 8px;
+
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.message {
+  background: #eef3ff;
+  color: #4263eb;
+}
+
+.error {
+  background: #fff0f0;
+  color: #c03939;
+}
+
+
+/* =========================================
+   12. DASHBOARD FOOTER
+========================================= */
+
+.dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 23px 5px;
+
+  color: #9aa5b5;
+  font-size: 10px;
+}
+
+
+/* =========================================
+   13. RESPONSIVE DESIGN - TABLETS
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .dashboard-content {
+    padding: 25px 22px;
+  }
+
+  .topbar {
+    padding: 20px 25px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-panel {
+    gap: 9px;
+  }
+
+  .search-box {
+    flex-basis: 100%;
+  }
+
+}
+
+
+/* =========================================
+   14. RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .topbar {
+    min-height: auto;
+    padding: 18px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-left {
+    width: 100%;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .header-divider {
+    display: none;
+  }
+
+  .header-title h1 {
+    font-size: 19px;
+  }
+
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dashboard-content {
+    padding: 20px 14px;
+  }
+
+  .welcome-section {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .stat-card {
+    padding: 20px;
+  }
+
+  .employee-section {
+    padding: 17px;
+  }
+
+  .filter-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box,
+  .filter-panel select,
+  .filter-panel > input {
+    width: 100%;
+    min-width: 0;
+    flex: auto;
+  }
+
+  .apply-btn,
+  .reset-btn {
+    width: 100%;
+  }
+
+  .table-heading {
+    align-items: flex-start;
+  }
+
+  .pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+}
+
+
+/* =========================================
+   15. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 420px) {
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .brand-icon {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+  }
+
+  .topbar-date {
+    display: none;
+  }
+
+  .topbar-avatar {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+  }
+
+  .welcome-section h2 {
+    font-size: 18px;
+  }
+
+  .employee-section {
+    padding: 13px;
+  }
+
+  .stat-details h2 {
+    font-size: 24px;
+  }
+
+  .selection-count {
+    padding: 7px 10px;
+  }
+
+}

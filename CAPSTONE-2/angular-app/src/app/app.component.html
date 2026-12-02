@@ -1,46 +1,279 @@
-<main>
-  <header>
-    <h1>Employee Reporting Dashboard</h1>
 
-  </header>
+<div class="dashboard-layout no-sidebar">
 
-  <section class="controls">
-    <input [(ngModel)]="search" (keyup.enter)="page = 1; loadEmployees()" placeholder="Search employees">
-    <select [(ngModel)]="department" (change)="page = 1; loadEmployees()">
-      <option value="ALL">All departments</option>
-      <option value="IT">IT</option>
-      <option value="Finance">Finance</option>
-      <option value="HR">HR</option>
-      <option value="Engineering">Engineering</option>
-      <option value="Operations">Operations</option>
-    </select>
-    <select [(ngModel)]="sortBy" (change)="page = 1; loadEmployees()">
-      <option value="salary">Salary</option>
-      <option value="name">Name</option>
-      <option value="joinDate">Joining date</option>
-    </select>
-    <select [(ngModel)]="order" (change)="page = 1; loadEmployees()">
-      <option value="desc">Descending</option>
-      <option value="asc">Ascending</option>
-    </select>
-    <input type="number" [(ngModel)]="minSalary" (keyup.enter)="page = 1; loadEmployees()" placeholder="Minimum salary">
-    <input type="number" [(ngModel)]="maxSalary" (keyup.enter)="page = 1; loadEmployees()" placeholder="Maximum salary">
-    <button type="button" (click)="page = 1; loadEmployees()">Apply filters</button>
-    <button type="button" (click)="reset()">Reset</button>
-  </section>
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
 
-  @if (loading) { <p class="message">Loading employees...</p> }
-  @if (error) { <p class="error">{{ error }}</p> }
-  @if (response) {
-    <section class="summary">
-      <strong>{{ response.meta.total }}</strong> employees found
-      <span>{{ selectedEmployees.length }} selected</span>
+    <!-- TOP HEADER -->
+    <header class="topbar">
+
+      <div class="header-left">
+        <div class="brand">
+          <div class="brand-icon">E</div>
+          <span>Employ<span class="brand-highlight">IQ</span></span>
+        </div>
+
+        <div class="header-divider"></div>
+
+        <div class="header-title">
+          <h1>Employee Overview</h1>
+          <p>Manage and monitor your workforce in one place.</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="topbar-date">HR MANAGEMENT</span>
+
+        <div class="admin-profile">
+          <div class="topbar-avatar">AD</div>
+          <div class="admin-info">
+            <strong>Administrator</strong>
+            <small>HR Manager</small>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- DASHBOARD CONTENT -->
+    <section class="dashboard-content">
+
+      <!-- WELCOME SECTION -->
+      <div class="welcome-section">
+        <div>
+          <h2>Dashboard Overview</h2>
+          <p>Here's what's happening with your workforce today.</p>
+        </div>
+
+        <div class="dashboard-tag">
+          <span class="status-dot"></span>
+          Employee Management
+        </div>
+      </div>
+
+      <!-- STATISTICS CARDS -->
+      @if (response) {
+        <section class="stats-grid">
+
+          <!-- TOTAL EMPLOYEES -->
+          <div class="stat-card">
+            <div class="stat-icon blue-icon">♙</div>
+
+            <div class="stat-details">
+              <p>Total Employees</p>
+              <h2>{{ response.meta.total }}</h2>
+              <small>Employees matching current filters</small>
+            </div>
+          </div>
+
+          <!-- SELECTED EMPLOYEES -->
+          <div class="stat-card">
+            <div class="stat-icon purple-icon">▤</div>
+
+            <div class="stat-details">
+              <p>Selected Employees</p>
+              <h2>{{ selectedEmployees.length }}</h2>
+              <small>Currently selected records</small>
+            </div>
+          </div>
+
+          <!-- TOTAL PAGES -->
+          <div class="stat-card">
+            <div class="stat-icon green-icon">▦</div>
+
+            <div class="stat-details">
+              <p>Total Pages</p>
+              <h2>{{ response.meta.totalPages }}</h2>
+              <small>Available result pages</small>
+            </div>
+          </div>
+
+        </section>
+      }
+
+      <!-- EMPLOYEE DIRECTORY -->
+      <section class="employee-section">
+
+        <!-- SECTION HEADING -->
+        <div class="section-heading">
+          <div>
+            <h2>Employee Directory</h2>
+            <p>View, search and manage employee information.</p>
+          </div>
+        </div>
+
+        <!-- FILTER PANEL -->
+        <section class="filter-panel">
+
+          <!-- SEARCH -->
+          <div class="search-box">
+            <span>⌕</span>
+
+            <input
+              [(ngModel)]="search"
+              (keyup.enter)="page = 1; loadEmployees()"
+              placeholder="Search employees..."
+            >
+          </div>
+
+          <!-- DEPARTMENT FILTER -->
+          <select
+            [(ngModel)]="department"
+            (change)="page = 1; loadEmployees()">
+
+            <option value="ALL">All Departments</option>
+            <option value="IT">IT</option>
+            <option value="Finance">Finance</option>
+            <option value="HR">HR</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Operations">Operations</option>
+
+          </select>
+
+          <!-- SORT FILTER -->
+          <select
+            [(ngModel)]="sortBy"
+            (change)="page = 1; loadEmployees()">
+
+            <option value="salary">Salary</option>
+            <option value="name">Name</option>
+            <option value="joinDate">Joining Date</option>
+
+          </select>
+
+          <!-- SORT ORDER -->
+          <select
+            [(ngModel)]="order"
+            (change)="page = 1; loadEmployees()">
+
+            <option value="desc">Descending</option>
+            <option value="asc">Ascending</option>
+
+          </select>
+
+          <!-- MINIMUM SALARY -->
+          <input
+            type="number"
+            [(ngModel)]="minSalary"
+            (keyup.enter)="page = 1; loadEmployees()"
+            placeholder="Min salary"
+          >
+
+          <!-- MAXIMUM SALARY -->
+          <input
+            type="number"
+            [(ngModel)]="maxSalary"
+            (keyup.enter)="page = 1; loadEmployees()"
+            placeholder="Max salary"
+          >
+
+          <!-- APPLY FILTERS -->
+          <button
+            class="apply-btn"
+            type="button"
+            (click)="page = 1; loadEmployees()">
+
+            Apply Filters
+
+          </button>
+
+          <!-- RESET -->
+          <button
+            class="reset-btn"
+            type="button"
+            (click)="reset()">
+
+            Reset
+
+          </button>
+
+        </section>
+
+        <!-- LOADING MESSAGE -->
+        @if (loading) {
+          <p class="message">
+            Loading employees...
+          </p>
+        }
+
+        <!-- ERROR MESSAGE -->
+        @if (error) {
+          <p class="error">
+            {{ error }}
+          </p>
+        }
+
+        <!-- EMPLOYEE TABLE -->
+        @if (response) {
+
+          <!-- TABLE HEADER -->
+          <div class="table-heading">
+
+            <div>
+              <h3>All Employees</h3>
+              <span>{{ response.meta.total }} records found</span>
+            </div>
+
+            <div class="selection-count">
+              {{ selectedEmployees.length }} selected
+            </div>
+
+          </div>
+
+          <!-- TABLE -->
+          <div class="table-container">
+
+            <app-employee-table
+              [employees]="response.data"
+              (selectionChange)="selectEmployees($event)"
+            />
+
+          </div>
+
+          <!-- PAGINATION -->
+          <div class="pagination">
+
+            <span>
+              Showing page {{ response.meta.page }}
+              of {{ response.meta.totalPages }}
+            </span>
+
+            <div class="pagination-actions">
+
+              <button
+                type="button"
+                [disabled]="page <= 1"
+                (click)="changePage(-1)">
+
+                ← Previous
+
+              </button>
+
+              <button
+                type="button"
+                [disabled]="page >= response.meta.totalPages"
+                (click)="changePage(1)">
+
+                Next →
+
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="dashboard-footer">
+        <span>© 2026 EmployIQ. Employee Reporting System.</span>
+        <span>Powered by Employee Management</span>
+      </footer>
+
     </section>
-    <app-employee-table [employees]="response.data" (selectionChange)="selectEmployees($event)" />
-    <nav class="pagination">
-      <button type="button" [disabled]="page <= 1" (click)="changePage(-1)">Previous</button>
-      <span>Page {{ response.meta.page }} of {{ response.meta.totalPages }}</span>
-      <button type="button" [disabled]="page >= response.meta.totalPages" (click)="changePage(1)">Next</button>
-    </nav>
-  }
-</main>
+
+  </main>
+
+</div>
